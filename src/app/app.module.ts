@@ -21,7 +21,7 @@ import {CsnipComponent} from './csnip/index';
 
 // Ace Editor
 import {AceEditorDirective} from 'ng2-ace-editor';
-
+import {EditorComponent} from './editor/index';
 
 // Sub-Components
 
@@ -39,7 +39,8 @@ import {AceEditorDirective} from 'ng2-ace-editor';
     LoginComponent,
     RegisterComponent,
     CsnipComponent,
-    AceEditorDirective
+    AceEditorDirective,
+    EditorComponent
   ],
   providers: [
     AuthGuard,
