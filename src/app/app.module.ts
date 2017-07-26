@@ -23,6 +23,10 @@ import {CsnipComponent} from './csnip/index';
 import {AceEditorDirective} from 'ng2-ace-editor';
 import {EditorComponent} from './editor/index';
 
+// ng-Chip
+import {RlTagInputModule} from 'angular2-tag-input';
+import {SnipChipComponent} from './snipChip/index';
+
 // Sub-Components
 
 @NgModule({
@@ -30,17 +34,19 @@ import {EditorComponent} from './editor/index';
     BrowserModule,
     FormsModule,
     HttpModule,
-    routing
+    routing,
+    RlTagInputModule
   ],
   declarations: [
     AppComponent,
+    SnipChipComponent,
     AlertComponent,
     HomeComponent,
     LoginComponent,
     RegisterComponent,
     CsnipComponent,
     AceEditorDirective,
-    EditorComponent
+    EditorComponent,
   ],
   providers: [
     AuthGuard,
