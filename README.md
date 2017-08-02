@@ -1,3 +1,6 @@
+# Project Postponed after multiple porblems with npm after goignt through a Operating System switch
+## Continuing project using React Flux
+
 # SnipSnaps
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 1.2.1.
