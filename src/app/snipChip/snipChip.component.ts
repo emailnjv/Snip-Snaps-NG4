@@ -8,15 +8,19 @@
 })
 
 export class SnipChipComponent {
-  public tags = ['Car', 'Bus', 'Train'];
   public autocompleteTags = [];
   public autocompleteItems = [
-    'Banana',
-    'Orange',
-    'Apple',
-    'Pear',
-    'Grape',
-    'Potato',
-    'Peach'
+    'ASP.NET',
+    'AngularJS',
+    'Ruby on Rails',
+    'ASP.NET MVC',
+    'React',
+    'Django',
+    'Laravel',
+    'Angular',
+    'Spring',
+    'Express',
+    'Meteor',
+    'Vue.js'
   ];
 }

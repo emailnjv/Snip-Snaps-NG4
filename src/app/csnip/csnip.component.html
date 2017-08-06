@@ -6,6 +6,14 @@
       <input type="text" class="form-control" id="title">
     </div>
   </div>
+  <div class="col-md-offset-1 col-md-2">
+    <!-- Material Select -->
+    <md-select class="langSelector" placeholder="Select a Language">
+      <md-option *ngFor="let food of foods" [value]="food.name">
+        {{ food.display }}
+      </md-option>
+    </md-select>
+  </div>
 
 
 </div>
@@ -15,5 +23,5 @@
     <app-editor></app-editor>
   </div>
 </div>
-<hr>
+<hr class="col-md-offset-1">
 <app-snip-chip></app-snip-chip>

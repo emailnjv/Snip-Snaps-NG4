@@ -28,6 +28,9 @@ import {RlTagInputModule} from 'angular2-tag-input';
 import {SnipChipComponent} from './snipChip/index';
 
 // Sub-Components
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {MdSelectModule} from '@angular/material';
+
 
 @NgModule({
   imports: [
@@ -35,7 +38,9 @@ import {SnipChipComponent} from './snipChip/index';
     FormsModule,
     HttpModule,
     routing,
-    RlTagInputModule
+    RlTagInputModule,
+    BrowserAnimationsModule,
+    MdSelectModule
   ],
   declarations: [
     AppComponent,
