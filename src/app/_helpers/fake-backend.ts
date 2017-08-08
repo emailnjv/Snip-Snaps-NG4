@@ -12,6 +12,7 @@ import {MockBackend, MockConnection} from '@angular/http/testing';
 export function fakeBackendFactory(backend: MockBackend, options: BaseRequestOptions, realBackend: XHRBackend) {
   // array in local storage for registered users
   let users: any[] = JSON.parse(localStorage.getItem('users')) || [];
+  let snippets: any[] = JSON.parse(localStorage.getItem('snippets')) || [];
 
   // configure fake backend
   backend.connections.subscribe((connection: MockConnection) => {
@@ -91,6 +92,30 @@ export function fakeBackendFactory(backend: MockBackend, options: BaseRequestOpt
 
         // validation
         let duplicateUser = users.filter(user => {
+          return user.username === newUser.username;
+        }).length;
+        if (duplicateUser) {
+          return connection.mockError(new Error('Username "' + newUser.username + '" is already taken'));
+        }
+
+        // save new user
+        newUser.id = users.length + 1;
+        users.push(newUser);
+        localStorage.setItem('users', JSON.stringify(users));
+
+        // respond 200 OK
+        connection.mockRespond(new Response(new ResponseOptions({status: 200})));
+
+        return;
+      }
+
+      // create snippet
+      if (connection.request.url.endsWith('/api/snippet/c') && connection.request.method === RequestMethod.Post) {
+        // get new user object from post body
+        let newSnippet = JSON.parse(connection.request.getBody());
+
+        // validation
+        let duplicateSnippet = users.filter(user => {
           return user.username === newUser.username;
         }).length;
         if (duplicateUser) {

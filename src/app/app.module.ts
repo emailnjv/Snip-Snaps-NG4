@@ -29,7 +29,7 @@ import {SnipChipComponent} from './snipChip/index';
 
 // Sub-Components
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {MdSelectModule} from '@angular/material';
+import {MdSelectModule, MdInputModule, MdButtonModule} from '@angular/material';
 
 
 @NgModule({
@@ -40,7 +40,9 @@ import {MdSelectModule} from '@angular/material';
     routing,
     RlTagInputModule,
     BrowserAnimationsModule,
-    MdSelectModule
+    MdSelectModule,
+    MdInputModule,
+    MdButtonModule
   ],
   declarations: [
     AppComponent,
