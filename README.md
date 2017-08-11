@@ -1,5 +1,4 @@
-# Project Postponed after multiple porblems with npm after goignt through a Operating System switch
-## Continuing project using React Flux
+
 
 # SnipSnaps
 
