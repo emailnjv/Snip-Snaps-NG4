@@ -1,7 +1,7 @@
 ﻿import {Component, OnInit} from '@angular/core';
 import {Router, ActivatedRoute} from '@angular/router';
 
-import {AlertService, AuthenticationService} from '../_services/index';
+import {AlertService, AuthService} from '../_services/index';
 
 @Component({
   moduleId: module.id,
@@ -15,28 +15,31 @@ export class LoginComponent implements OnInit {
 
   constructor(private route: ActivatedRoute,
               private router: Router,
-              private authenticationService: AuthenticationService,
+              private authService: AuthService,
               private alertService: AlertService) {
   }
 
   ngOnInit() {
     // reset login status
-    this.authenticationService.logout();
+    this.authService.doLogout();
 
     // get return url from route parameters or default to '/'
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
   }
 
-  login() {
-    this.loading = true;
-    this.authenticationService.login(this.model.username, this.model.password)
-      .subscribe(
-        data => {
-          this.router.navigate([this.returnUrl]);
-        },
-        error => {
-          this.alertService.error(error);
-          this.loading = false;
-        });
+  get authenticated() {
+      return this.authService.isAuthenticated();
+  }
+
+  doLogin() {
+      this.authService.doLogin();
+  }
+
+  doLogout() {
+      this.authService.doLogout();
+  }
+
+  get userName() {
+      return this.authService.getUserName();
   }
 }

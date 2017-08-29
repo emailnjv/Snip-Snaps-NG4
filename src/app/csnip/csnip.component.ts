@@ -1,16 +1,13 @@
 ﻿import {Component, Output} from '@angular/core';
-
-import {User} from '../_models/index';
-import {UserService} from '../_services/index';
+import {AuthService} from '../_services/index';
 
 @Component({
   moduleId: module.id,
   templateUrl: 'csnip.component.html'
-})
+  })
 
 
 export class CsnipComponent {
-  public currentUser: User;
   selectedValue: string;
 
   languages = [
@@ -165,9 +162,5 @@ export class CsnipComponent {
   changeValue(event) {
     console.log(event.value);
   }
-  constructor(private userService: UserService) {
-    this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
-  }
-
 
 }

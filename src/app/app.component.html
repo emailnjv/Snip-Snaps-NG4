@@ -80,7 +80,10 @@
         </li>
 
 
-        <li><a [routerLink]="['/login']" href="#">{{this.loginCond}}</a></li>
+        <li class="nav-item">
+            <button *ngIf="!authenticated" (click)="doLogin()" class="nav-link btn btn-danger-outline" href="#">Login</button>
+            <button *ngIf="authenticated" (click)="doLogout()" class="nav-link btn btn-success-outline" href="#">Logout</button>
+        </li>
 
 
       </ul>

@@ -1,14 +1,15 @@
 ﻿import {Injectable} from '@angular/core';
+import {AuthService} from "../_services/auth.service";
 import {Router, CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot} from '@angular/router';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
 
-  constructor(private router: Router) {
+  constructor(private authService: AuthService, private router: Router) {
   }
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
-    if (localStorage.getItem('currentUser')) {
+    if (this.authService.isAuthenticated()) {
       // logged in so return true
       return true;
     }
