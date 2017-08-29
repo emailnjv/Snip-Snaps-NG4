@@ -1,34 +1,28 @@
-﻿import {Component, OnInit} from '@angular/core';
-
-import {User} from '../_models/index';
-import {UserService} from '../_services/index';
+﻿import {Component} from '@angular/core';
+import {AuthService} from '../_services/index';
 
 @Component({
   moduleId: module.id,
-  templateUrl: 'home.component.html'
+  templateUrl: 'home.component.html',
 })
 
-export class HomeComponent implements OnInit {
-  public currentUser: User;
-  users: User[] = [];
-
-  constructor(private userService: UserService) {
-    this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
+export class HomeComponent {
+  constructor(private authService: AuthService) {
   }
 
-  ngOnInit() {
-    this.loadAllUsers();
+  get authenticated() {
+      return this.authService.isAuthenticated();
   }
 
-  deleteUser(id: number) {
-    this.userService.delete(id).subscribe(() => {
-      this.loadAllUsers();
-    });
+  doLogin() {
+      this.authService.doLogin();
   }
 
-  private loadAllUsers() {
-    this.userService.getAll().subscribe(users => {
-      this.users = users;
-    });
+  doLogout() {
+      this.authService.doLogout();
+  }
+
+  get userName() {
+      return this.authService.getUserName();
   }
 }
